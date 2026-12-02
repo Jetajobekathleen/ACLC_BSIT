@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+public class Weathertemperature {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        char choice;
+
+        do {
+            System.out.print("Enter temperature (°C): ");
+            int temperature = input.nextInt();
+
+            System.out.print("Enter chance of rain (%): ");
+            int rain = input.nextInt();
+
+            if (temperature >= 40) {
+                System.out.println("Weather: Very Hot");
+            } else if (temperature >= 29) {
+                System.out.println("Weather: Warm");
+            } else if (temperature >= 14) {
+                System.out.println("Weather: Cool");
+            } else {
+                System.out.println("Weather: Cold");
+            }
+
+            if (rain >= 90) {
+                System.out.println("High chance of rain. Bring an umbrella.");
+            } else if (rain >= 60) {
+                System.out.println("Possible rain. Be prepared.");
+            } else {
+                System.out.println("Low chance of rain.");
+            }
+
+            System.out.print("\nCheck another weather forecast? (Y/N): ");
+            choice = input.next().charAt(0);
+
+        } while (choice == 'Y' || choice == 'y');
+
+        System.out.println("Thank you!");
+        input.close();
+    }
+}
