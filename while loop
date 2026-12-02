@@ -1,0 +1,16 @@
+
+public class Main {
+    public static void main(String[] args) {
+
+        int battery = 0;
+
+        while (battery < 100) {
+
+            battery = battery + 20;
+
+            System.out.println("Battery Level: " + battery + "%");
+        }
+
+        System.out.println("Battery Fully Charged!");
+    }
+}
