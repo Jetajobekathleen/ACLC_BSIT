@@ -1,0 +1,13 @@
+#include  <iostream>
+using namespace std;
+int main() {
+     
+    int cells = 100;
+    for (int i = 0; i < 4; i++) {
+        cells *= 3;
+ }
+    
+    cout<<cells;
+    
+    return 0;
+}
