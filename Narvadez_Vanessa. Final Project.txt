@@ -1,0 +1,95 @@
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+// Function to show the candy menu
+void displayMenu(string candy[], double price[], int size) {
+
+    cout << "\nCANDY VENDING MACHINE\n";
+
+    for (int i = 0; i < size; i++) {
+        cout << i + 1 << ". " << candy[i]
+             << " - PHP " << fixed << setprecision(2)
+             << price[i] << endl;
+    }
+
+    cout << "================================\n";
+}
+
+// Function to show the receipt
+void showReceipt(string candy, double price, double payment, double change) {
+
+    cout << "\nPURCHASE RECEIPT\n";
+    cout << "================================\n";
+
+    cout << "Candy: " << candy << endl;
+    cout << "Price: PHP " << price << endl;
+    cout << "Payment: PHP " << payment << endl;
+    cout << "Change: PHP " << change << endl;
+
+    cout << "================================\n";
+    cout << "Thank you for purchasing!\n";
+}
+
+// Function to buy candy
+void purchaseCandy(string candy[], double price[], int size) {
+
+    int choice;
+    double payment, change;
+
+    displayMenu(candy, price, size);
+
+    cout << "Enter your choice (1-5): ";
+    cin >> choice;
+
+    if (choice >= 1 && choice <= size) {
+
+        int index = choice - 1;
+
+        cout << "You selected: " << candy[index] << endl;
+        cout << "Price: PHP " << price[index] << endl;
+
+        cout << "Enter your payment: PHP ";
+        cin >> payment;
+
+        if (payment >= price[index]) {
+
+            change = payment - price[index];
+
+            showReceipt(candy[index], price[index], payment, change);
+
+        } else {
+
+            cout << "Insufficient payment!\n";
+        }
+
+    } else {
+
+        cout << "Invalid selection!\n";
+    }
+
+    cout << "Thank you for using our machine!\n";
+}
+
+// Main function
+int main() {
+
+    string candy[5] = {
+        "Lollipop",
+        "KitKat",
+        "Mentos",
+        "Snickers",
+        "Choco Mucho"
+    };
+
+    double price[5] = {
+        5.00, 15.00, 10.00, 20.00, 12.00
+    };
+
+    cout << "WELCOME TO THE CANDY MACHINE!\n";
+
+    purchaseCandy(candy, price, 5);
+
+    return 0;
+}
