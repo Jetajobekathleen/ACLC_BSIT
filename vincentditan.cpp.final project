@@ -1,0 +1,144 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+#include <limits>
+using namespace std;
+
+string Destinations[5] = {"Manila", "Baguio", "Batangas", "Tagaytay", "Laoag"};
+double Fare[5] = {150.00, 650.00, 250.00, 180.00, 900.00};
+int Choice = 0, Passengers = 0;
+double Payment = 0.0, Price = 0.0, Total = 0.0, Discount = 0.0, Change = 0.0;
+char BookAgain = 'N';
+
+void clearInvalidInput() {
+    cin.clear();
+    cin.ignore((numeric_limits<streamsize>::max)(), '\n');
+}
+
+// MENU
+void menu() {
+    cout << fixed << setprecision(2);
+    cout << "===============================" << endl;
+    cout << "      BUS TICKET BOOKING       " << endl;
+    cout << "===============================" << endl;
+    cout << "1. Manila      PHP150.00" << endl;
+    cout << "2. Baguio      PHP650.00" << endl;
+    cout << "3. Batangas    PHP250.00" << endl;
+    cout << "4. Tagaytay    PHP180.00" << endl;
+    cout << "5. Laoag       PHP900.00" << endl;
+    cout << "===============================" << endl;
+}
+
+// Destination Selection Function
+int SelectDestination() {
+    int input = 0;
+    cout << "Enter destination (1-5): ";
+    if (!(cin >> input)) {
+        clearInvalidInput();
+        return -1;
+    }
+    return input;
+}
+
+// Display selected destination + passengers
+void SelectedDestination() {
+    int Selected = Choice - 1;
+    Price = Fare[Selected];
+    cout << "You Selected: " << Destinations[Selected] << endl;
+    cout << "Fare per Passenger: PHP" << Price << endl;
+    cout << "Enter number of passengers: ";
+
+    if (!(cin >> Passengers)) {
+        clearInvalidInput();
+        Passengers = 0;
+        Total = 0;
+        cout << "Invalid input! Booking cancelled." << endl;
+        return;
+    }
+
+    if (Passengers > 0) {
+        Total = Price * Passengers;
+        if (Passengers >= 5) { // 10% group discount
+            Discount = Total * 0.10;
+            Total -= Discount;
+            cout << "Group discount applied!" << endl;
+        }
+        cout << "Total Fare: PHP" << Total << endl;
+    } else {
+        Total = 0;
+        cout << "Invalid number of passengers" << endl;
+    }
+}
+
+// Payment Function
+void Pay() {
+    cout << "Enter Payment: PHP";
+    while (!(cin >> Payment) || Payment < 0) {
+        clearInvalidInput();
+        cout << "Invalid amount. Enter Payment: PHP";
+    }
+}
+
+// Calculation Function
+double CalculateChange() {
+    return Payment - Total;
+}
+
+void Receipt() {
+    cout << fixed << setprecision(2);
+    cout << "===============================" << endl;
+    cout << "         BUS TICKET            " << endl;
+    cout << "===============================" << endl;
+    cout << "Destination: " << Destinations[Choice - 1] << endl;
+    cout << "Fare per Passenger: PHP" << Price << endl;
+    cout << "Passengers: " << Passengers << endl;
+    cout << "Discount: PHP" << Discount << endl;
+    cout << "Total Fare: PHP" << Total << endl;
+    cout << "Payment: PHP" << Payment << endl;
+    cout << "Change: PHP" << Change << endl;
+    cout << "===============================" << endl;
+    cout << "HAPPY AND SAFE TRIP!" << endl;
+}
+
+int main() {
+    do {
+        // Reset values every loop
+        Choice = 0;
+        Passengers = 0;
+        Price = 0.0;
+        Total = 0.0;
+        Payment = 0.0;
+        Change = 0.0;
+        Discount = 0.0;
+
+        menu();
+        Choice = SelectDestination();
+
+        if (Choice >= 1 && Choice <= 5) {
+            SelectedDestination();
+
+            if (Total > 0) {
+                Pay();
+                if (Payment + 1e-9 >= Total) {
+                    Change = CalculateChange();
+                    if (Change < 0.0) Change = 0.0;
+                    Receipt();
+                } else {
+                    cout << "Insufficient Payment!" << endl;
+                    cout << "Booking Cancelled" << endl;
+                }
+            }
+        } else {
+            cout << "Invalid Selection!" << endl;
+        }
+
+        cout << "Book again? (Y/N): ";
+        if (!(cin >> BookAgain)) {
+            clearInvalidInput();
+            BookAgain = 'N';
+        }
+    } while (BookAgain == 'Y' || BookAgain == 'y');
+
+    cout << "THANK YOU FOR USING OUR SYSTEM!" << endl;
+    return 0;
+}
